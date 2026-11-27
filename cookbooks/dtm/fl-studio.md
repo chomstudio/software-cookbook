@@ -1,6 +1,6 @@
 # FL Studio 逆引きマニュアル
 
-最終更新日: 2026-10-12
+最終更新日: 2026-11-26
 
 - [共通操作](#共通操作)
   - [おすすめの制作手順](#おすすめの制作手順)
@@ -644,13 +644,24 @@ FL Studioの基本的な挙動として、プレイリストの終端まで到�
 
 ### エフェクトにMIDIノートを送信したい
 
-- たとえばiZotopeのStutter Editなど、MIDIノートで操作する系のエフェクトプラグインにノート情報を送りたいとき。（※先述の割当方法ではうまくいかない）
-  - エフェクトの歯車マークをクリックしMIDIの`input port`を0以上にする。
-  - チャンネルラックにPatcherをロードする。
-    - 実際どのインストゥルメントからでもMIDIを送信できるのだが、余計な音が出たり余計な負荷をかけるくらいなら空のPatcherがベスト。
-  - `From FL Studio`からMIDI信号（青緑のピン）を伸ばしてTo FL Studioにつなぐ。このとき`MIDI port`を選択するポップアップが出たら、さきほど指定したInput portと同じ数字にする。
-  - 以降、このチャンネルがアクティブの時MIDIキーボードを押せば反応するはず。
-  - パターンとして曲中にエフェクトを操作することもできる。
+#### Gross Beat のスロットを切り替える
+
+1. 処理対象の音が通るミキサートラックに Gross Beat を挿し、チャンネルラックに `Fruity Keyboard Controller` を追加する。
+2. Gross Beat の `Time` または `Volume` スロットを右クリックし、`Link to controller` を選ぶ。
+3. `Internal controller` で `Kb Ctl (Fruity Keyboard Controller) - Note` を選び、`Accept` を押す。
+4. `Fruity Keyboard Controller` のピアノロールにノートを打ち込む。ソング再生ではパターンをプレイリストに置く。
+
+[Image-Line 公式マニュアル（Gross Beat）](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm)
+
+#### MIDI 入力ポートを設定できる VST エフェクトに送る
+
+1. エフェクトのラッパー設定（歯車アイコン）で、MIDI の `Input port` を未使用の番号（例として `10`）に設定する。
+2. チャンネルラックに `MIDI Out` を追加し、`Port` を同じ番号に合わせる。
+3. `MIDI Out` のピアノロールにノートを打ち込み、処理対象の音声もエフェクトに通して再生する。Stutter Edit 2 では `MIDI Mode` を選ぶ。
+
+`Patcher` を使う場合は、チャンネルラックに追加し、`From FL Studio` のイベント出力を `To FL Studio` へつなぐ。エフェクトの `Input port` と同じ MIDI ポートを選び、`Patcher` チャンネルのピアノロールにノートを打ち込む。
+
+[Image-Line 公式マニュアル（MIDI Out）](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MIDI%20Out.htm)
 
 ## ブラウザ関係
 
