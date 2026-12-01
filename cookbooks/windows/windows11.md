@@ -1,5 +1,7 @@
 # Windows11 逆引きマニュアル
 
+最終更新日: 2026-12-02
+
 ---
 
 - [起動](#起動)
@@ -71,11 +73,49 @@
 
 ### Windows11のエクスプローラーの右クリックメニューをWindows10以前のものに戻したい
 
-<https://pc-karuma.net/right-click-context-menu-back-on-windows-11/>
+(2026/12月更新)
+レジストリを変更する方法があります。
+コマンドプロンプトを開き、以下のコマンドを実行してください。管理者権限は不要です。
 
-`HKCUSER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32`のキー(空)を作ればOK。(`{86`... 以降を作る必要がある)
+```cmd
+reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve
+```
 
-戻したいなら作ったキーを消せば良い。
+2026年11月の累積更新プログラム（KB5132061）では、24H2、25H2、26H2に対して
+コンテキストメニューの内部実装が変更され、
+上記レジストリ変更だけではクラシックスタイルに戻せなくなったことが報告されています。
+その場合は、以下のレジストリ変更も追加してください。
+
+```cmd
+reg.exe add "HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32" /f /ve
+```
+
+続いて、エクスプローラーを再起動します。
+
+```cmd
+taskkill /f /im explorer.exe
+start explorer.exe
+```
+
+これで、対応するWindows 11のビルドでは、右クリックした時点でクラシックメニューが表示されるようになります。
+ただし、非公式の回避策であり、今後のアップデートで無効になる可能性もあります。
+
+**Windows 11標準スタイルに戻すには**、追加した2つのレジストリキーを削除します。
+
+```cmd
+reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f
+reg.exe delete "HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}" /f
+```
+
+その後、エクスプローラーを再起動してください。
+
+**レジストリを変更せずに一時的に表示する方法** として、**Shift＋右クリック** で直接クラシックメニューを表示できます。
+恒久的に変更する必要がなければ、この方法が最も安全です。
+
+参考資料：
+
+- [Pureinfotech：2026年11月のアップデートに対応した復元方法](https://pureinfotech.com/bring-back-classic-context-menu-windows-11/?utm_source=chatgpt.com)
+- [GitHub：win11-classic-context-menu](https://github.com/TongenShen/win11-classic-context-menu?utm_source=chatgpt.com)
 
 ### エクスプローラーで「ドキュメント」フォルダのツリーが展開されない
 
